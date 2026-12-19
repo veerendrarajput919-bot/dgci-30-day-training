@@ -1,0 +1,67 @@
+const faqItems = document.querySelectorAll('.faq details');
+faqItems.forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (item.open) {
+      faqItems.forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    }
+  });
+});
+
+const form = document.getElementById('leadForm');
+const thanks = document.getElementById('thanks');
+
+const setBad = (element, bad) => {
+  element.classList.toggle('invalid', bad);
+  const field = element.closest('.field');
+  if (field) field.classList.toggle('bad', bad);
+};
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById('name');
+  const phone = document.getElementById('phone');
+  const open = document.getElementById('open');
+  const consent = document.getElementById('consent');
+  const digits = phone.value.replace(/\D/g, '').replace(/^91/, '');
+
+  const checks = [
+    [name, name.value.trim().length < 2],
+    [phone, digits.length < 10 || digits.length > 15],
+    [open, !open.value],
+  ];
+
+  let valid = true;
+  checks.forEach(([element, bad]) => {
+    setBad(element, bad);
+    if (bad) valid = false;
+  });
+
+  if (!valid) {
+    form.querySelector('.invalid')?.focus();
+    return;
+  }
+
+  if (!consent.checked) {
+    consent.focus();
+    return;
+  }
+
+  form.hidden = true;
+  thanks.hidden = false;
+});
+
+form.querySelectorAll('input, select, textarea').forEach((element) => {
+  element.addEventListener('input', () => setBad(element, false));
+});
+
+const sticky = document.getElementById('sticky');
+const contact = document.getElementById('contact');
+if ('IntersectionObserver' in window && sticky) {
+  const observer = new IntersectionObserver(([entry]) => {
+    sticky.classList.toggle('hidden', entry.isIntersecting);
+  }, { threshold: 0.02 });
+  observer.observe(contact);
+}
