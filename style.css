@@ -27,6 +27,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroImageIn {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero-copy {
+  animation: heroFadeUp 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-photo {
+  animation: heroImageIn 900ms 120ms cubic-bezier(.2,.75,.25,1) both;
+}
+
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
@@ -174,6 +192,8 @@ p { max-width: 62ch; }
 
 .button:hover { background: #ffda69; }
 .button .arrow { font-size: 23px; line-height: 1; }
+.button .arrow { transition: transform 180ms ease; }
+.button:hover .arrow { transform: translateX(4px); }
 .hero .button { margin-top: 24px; }
 
 .micro {
@@ -198,7 +218,10 @@ p { max-width: 62ch; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 700ms cubic-bezier(.2,.75,.25,1);
 }
+
+.photo:hover img { transform: scale(1.025); }
 
 .hero-photo {
   min-height: 245px;
@@ -399,6 +422,10 @@ details p {
   font-size: 14px;
 }
 
+details[open] p {
+  animation: heroFadeUp 260ms ease both;
+}
+
 .lead {
   background: var(--navy);
   color: var(--paper);
@@ -526,6 +553,55 @@ details p {
 }
 
 .sticky.hidden { display: none; }
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 650ms cubic-bezier(.2,.75,.25,1),
+    transform 650ms cubic-bezier(.2,.75,.25,1);
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-ready .needs .reveal:nth-child(2),
+.reveal-ready .stages .reveal:nth-child(2),
+.reveal-ready .proof .reveal:nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.reveal-ready .needs .reveal:nth-child(3),
+.reveal-ready .stages .reveal:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.reveal-ready .needs .reveal:nth-child(4),
+.reveal-ready .stages .reveal:nth-child(4) {
+  transition-delay: 270ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .hero-copy,
+  .hero-photo,
+  details[open] p,
+  .reveal-ready .reveal,
+  .reveal-ready .reveal.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .photo img,
+  .button .arrow {
+    transition: none;
+  }
+}
 
 @media (min-width: 720px) {
   .wrap { width: min(100% - 88px, 1100px); }
