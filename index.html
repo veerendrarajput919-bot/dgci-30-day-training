@@ -136,25 +136,24 @@
           <h2>Tell us about your dog.</h2>
           <p>The right training starts with the right questions. Share a few details so our team can understand your needs and guide you on the next step.</p>
         </div>
-        <form class="form" id="leadForm" novalidate>
+        <form class="form" id="dogEnquiryForm" novalidate>
           <div class="field-row">
             <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" placeholder="Full name"><div class="err">Please enter your name.</div></div>
-            <div class="field"><label for="phone">Mobile / WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" value="+91"><div class="err">Enter a valid 10–15 digit mobile number.</div></div>
+            <div class="field"><label for="mobile">Mobile / WhatsApp number</label><input id="mobile" name="mobile" type="tel" inputmode="tel" required autocomplete="tel" value="+91"><div class="err">Enter a valid 10–15 digit mobile number.</div></div>
           </div>
           <div class="field"><label for="city">Your locality / city</label><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Whitefield, Bengaluru"></div>
           <div class="field-row">
             <div class="field"><label for="breed">Dog's breed</label><input id="breed" name="breed" placeholder="e.g. Labrador or mixed breed"></div>
             <div class="field"><label for="age">Dog's age</label><input id="age" name="age" placeholder="e.g. 2 years"></div>
           </div>
-          <div class="field"><label for="help">What would you like help with?</label><textarea id="help" name="help" placeholder="Tell us a little about your dog and your concerns."></textarea></div>
+          <div class="field"><label for="concerns">What would you like help with?</label><textarea id="concerns" name="concerns" placeholder="Tell us a little about your dog and your concerns."></textarea></div>
           <div class="field-row">
-            <div class="field"><label for="open">Open to residential training?</label><select id="open" name="open" required><option value="">Select an option</option><option>Yes</option><option>I'd like to understand more</option><option>Not sure yet</option></select><div class="err">Please select an option.</div></div>
-            <div class="field"><label for="when">When are you considering training?</label><select id="when" name="when"><option value="">Select an option</option><option>As soon as possible</option><option>Within a month</option><option>Exploring options</option></select></div>
+            <div class="field"><label for="residential">Open to residential training?</label><select id="residential" name="residential" required><option value="">Select an option</option><option>Yes</option><option>I'd like to understand more</option><option>Not sure yet</option></select><div class="err">Please select an option.</div></div>
+            <div class="field"><label for="timeline">When are you considering training?</label><select id="timeline" name="timeline"><option value="">Select an option</option><option>As soon as possible</option><option>Within a month</option><option>Exploring options</option></select></div>
           </div>
           <div class="consent"><input type="checkbox" id="consent"><label for="consent">I agree to be contacted by Dog Guru about this training enquiry.</label></div>
           <button class="button" type="submit">Continue via WhatsApp <span class="arrow" aria-hidden="true">→</span></button>
-          <p class="demo">Staging preview: no enquiry is sent. Production configuration and approved assets are required.</p>
-          <div class="status" id="thanks" role="status" hidden>Thank you. Your details are ready. In the live version, this opens a WhatsApp chat with the training team.</div>
+          <div class="status" id="thanks" role="status" hidden>Thank you. Your complete enquiry is ready to send in WhatsApp.</div>
         </form>
       </div>
     </section>

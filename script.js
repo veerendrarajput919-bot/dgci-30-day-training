@@ -33,7 +33,7 @@ faqItems.forEach((item) => {
   });
 });
 
-const form = document.getElementById('leadForm');
+const form = document.getElementById('dogEnquiryForm');
 const thanks = document.getElementById('thanks');
 
 const setBad = (element, bad) => {
@@ -46,15 +46,15 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
 
   const name = document.getElementById('name');
-  const phone = document.getElementById('phone');
-  const open = document.getElementById('open');
+  const mobile = document.getElementById('mobile');
+  const residential = document.getElementById('residential');
   const consent = document.getElementById('consent');
-  const digits = phone.value.replace(/\D/g, '').replace(/^91/, '');
+  const digits = mobile.value.replace(/\D/g, '').replace(/^91/, '');
 
   const checks = [
     [name, name.value.trim().length < 2],
-    [phone, digits.length < 10 || digits.length > 15],
-    [open, !open.value],
+    [mobile, digits.length < 10 || digits.length > 15],
+    [residential, !residential.value],
   ];
 
   let valid = true;
@@ -73,6 +73,32 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
+  const getValue = (id) => document.getElementById(id)?.value.trim() || 'Not provided';
+  const message = [
+    'NEW DOG TRAINING ENQUIRY',
+    '',
+    `Name: ${getValue('name')}`,
+    `Customer Mobile: ${getValue('mobile')}`,
+    `City: ${getValue('city')}`,
+    '',
+    'Dog Details:',
+    `Breed: ${getValue('breed')}`,
+    `Age: ${getValue('age')}`,
+    '',
+    'Training Requirements:',
+    getValue('concerns'),
+    '',
+    `Residential Training: ${getValue('residential')}`,
+    `Training Timeline: ${getValue('timeline')}`,
+    '',
+    'Contact Consent: Yes',
+    'Source: Dog Guru Website',
+  ].join('\n');
+
+  const whatsappNumber = '918871182688';
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   form.hidden = true;
   thanks.hidden = false;
 });
