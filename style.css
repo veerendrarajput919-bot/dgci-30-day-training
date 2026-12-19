@@ -83,7 +83,7 @@ p { max-width: 62ch; }
 
 .brand-mark {
   width: 180px;
-  height: 58px;
+  height: 73px;
   display: block;
   flex-shrink: 0;
   object-fit: contain;
@@ -596,7 +596,7 @@ details p {
 
 @media (max-width: 360px) {
   .wrap { width: calc(100% - 32px); }
-  .brand-mark { width: 150px; height: 48px; }
+  .brand-mark { width: 150px; height: 61px; }
   .brand { gap: 7px; }
   .brand-name { font-size: 23px; }
   .strip .wrap { display: grid; }
