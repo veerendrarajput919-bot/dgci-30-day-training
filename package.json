@@ -1,0 +1,24 @@
+{
+  "name": "dog-guru",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/veerendrarajput919-bot/dgci-30-day-training.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/veerendrarajput919-bot/dgci-30-day-training/issues"
+  },
+  "homepage": "https://github.com/veerendrarajput919-bot/dgci-30-day-training#readme",
+  "dependencies": {
+    "resend": "^6.50.0"
+  }
+}
