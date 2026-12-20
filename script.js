@@ -92,7 +92,7 @@ form.addEventListener('submit', async (event) => {
   const originalButtonHTML = submitButton.innerHTML;
 
   submitButton.disabled = true;
-  submitButton.textContent = 'Sending...';
+  submitButton.textContent = 'Enquiry Sent';
 
   try {
     const response = await fetch('/api/contact', {
