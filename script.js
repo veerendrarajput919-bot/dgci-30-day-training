@@ -47,10 +47,10 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const name = document.getElementById('name');
-  const phone = document.getElementById('phone');
-  const open = document.getElementById('open');
+  const phone = document.getElementById('mobile');
+  const open = document.getElementById('residential');
   const consent = document.getElementById('consent');
-  const when = document.getElementById('when');
+  const when = document.getElementById('timeline');
   const digits = phone.value.replace(/\D/g, '').replace(/^91/, '');
 
   const checks = [
@@ -77,16 +77,16 @@ form.addEventListener('submit', async (event) => {
   }
 
   const payload = {
-    name: name.value.trim(),
-    phone: phone.value.trim(),
-    city: document.getElementById('city').value.trim(),
-    breed: document.getElementById('breed').value.trim(),
-    age: document.getElementById('age').value.trim(),
-    help: document.getElementById('help').value.trim(),
-    open: open.value,
-    when: when.value,
-    consent: consent.checked,
-  };
+  name: name.value.trim(),
+  phone: phone.value.trim(),
+  city: document.getElementById('city').value.trim(),
+  breed: document.getElementById('breed').value.trim(),
+  age: document.getElementById('age').value.trim(),
+  help: document.getElementById('concerns').value.trim(),
+  open: open.value,
+  when: when.value,
+  consent: consent.checked,
+};
 
   const submitButton = form.querySelector('button[type="submit"]');
   const originalButtonHTML = submitButton.innerHTML;
