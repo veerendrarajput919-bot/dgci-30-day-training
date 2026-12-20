@@ -42,22 +42,25 @@ const setBad = (element, bad) => {
   if (field) field.classList.toggle('bad', bad);
 };
 
-form.addEventListener('submit', (event) => {
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const name = document.getElementById('name');
-  const mobile = document.getElementById('mobile');
-  const residential = document.getElementById('residential');
+  const phone = document.getElementById('mobile');
+  const open = document.getElementById('residential');
   const consent = document.getElementById('consent');
-  const digits = mobile.value.replace(/\D/g, '').replace(/^91/, '');
+  const when = document.getElementById('timeline');
+  const digits = phone.value.replace(/\D/g, '').replace(/^91/, '');
 
   const checks = [
     [name, name.value.trim().length < 2],
-    [mobile, digits.length < 10 || digits.length > 15],
-    [residential, !residential.value],
+    [phone, digits.length < 10 || digits.length > 15],
+    [open, !open.value],
   ];
 
   let valid = true;
+
   checks.forEach(([element, bad]) => {
     setBad(element, bad);
     if (bad) valid = false;
@@ -73,35 +76,54 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  const getValue = (id) => document.getElementById(id)?.value.trim() || 'Not provided';
-  const message = [
-    'NEW DOG TRAINING ENQUIRY',
-    '',
-    `Name: ${getValue('name')}`,
-    `Customer Mobile: ${getValue('mobile')}`,
-    `City: ${getValue('city')}`,
-    '',
-    'Dog Details:',
-    `Breed: ${getValue('breed')}`,
-    `Age: ${getValue('age')}`,
-    '',
-    'Training Requirements:',
-    getValue('concerns'),
-    '',
-    `Residential Training: ${getValue('residential')}`,
-    `Training Timeline: ${getValue('timeline')}`,
-    '',
-    'Contact Consent: Yes',
-    'Source: Dog Guru Website',
-  ].join('\n');
+  const payload = {
+  name: name.value.trim(),
+  phone: phone.value.trim(),
+  city: document.getElementById('city').value.trim(),
+  breed: document.getElementById('breed').value.trim(),
+  age: document.getElementById('age').value.trim(),
+  help: document.getElementById('concerns').value.trim(),
+  open: open.value,
+  when: when.value,
+  consent: consent.checked,
+};
 
-  const whatsappNumber = '918871182688';
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalButtonHTML = submitButton.innerHTML;
 
-  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  form.hidden = true;
-  thanks.hidden = false;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Enquiry Sent';
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Unable to submit enquiry.');
+    }
+
+    form.hidden = true;
+    thanks.textContent = 'Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.';
+    thanks.hidden = false;
+
+  } catch (error) {
+    console.error('Form submission error:', error);
+
+    thanks.textContent = error.message || 'Something went wrong. Please try again.';
+    thanks.hidden = false;
+
+    submitButton.disabled = false;
+    submitButton.innerHTML = originalButtonHTML;
+  }
 });
+
 
 form.querySelectorAll('input, select, textarea').forEach((element) => {
   element.addEventListener('input', () => setBad(element, false));
